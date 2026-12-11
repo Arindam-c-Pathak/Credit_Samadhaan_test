@@ -1,3 +1,65 @@
+# Loan EMI Calculator — component structure
+
+This is a component-based refactor of the supplied single-file React EMI calculator.
+
+## File structure
+
+```text
+src/
+├── App.jsx
+├── components/
+│   ├── AmortizationSchedule.jsx
+│   ├── BreakdownDonut.jsx
+│   ├── EmiSummary.jsx
+│   ├── Header.jsx
+│   └── LoanInputs.jsx
+├── constants/
+│   └── calculator.js
+├── hooks/
+│   └── useLoanCalculator.js
+└── utils/
+    ├── formatCurrency.js
+    └── loanCalculator.js
+```
+
+## What belongs where?
+
+- `App.jsx`: assembles the page and owns the global light/dark theme.
+- `Header.jsx`: title, theme toggle, currency selector, and reset button.
+- `LoanInputs.jsx`: amount, annual rate, and tenure controls, including validation messages and sliders.
+- `EmiSummary.jsx`: monthly EMI, total interest, total payment, and the chart container.
+- `BreakdownDonut.jsx`: the principal-versus-interest SVG chart.
+- `AmortizationSchedule.jsx`: expandable yearly repayment table.
+- `useLoanCalculator.js`: calculator state, input conversion, reset, validation and calculation orchestration.
+- `loanCalculator.js`: pure validation, EMI calculation, amortization schedule, and slider-bound calculations.
+- `formatCurrency.js`: locale-aware currency formatting.
+- `calculator.js`: supported currencies, defaults, and validation limits.
+
+## Setup
+
+The refactor expects React, Tailwind CSS, and `lucide-react` to already be installed.
+
+Install the icon package if needed:
+
+```bash
+npm install lucide-react
+```
+
+Keep your existing Tailwind setup and your existing `.emi-slider` / `.dark-track` CSS. Those slider classes are referenced by `LoanInputs.jsx`.
+
+## Import
+
+Your entry point can import the app as usual:
+
+```jsx
+import App from './App';
+
+export default App;
+```
+
+If your project uses `src/App.jsx` as its entry component, no additional wiring is required.
+
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
